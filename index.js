@@ -1,35 +1,31 @@
 import express from "express";
 import dotenv from "dotenv";
 import cors from "cors";
+import mongoose from "mongoose";
 import connectDb from "./config/dbCon.js";
 import userRoute from "./routes/user.route.js";
 
 dotenv.config();
 
 const app = express();
-
-let corsOptions = {
-  origin: process.env.Frontend_URL,
-  methods: ["GET","POST","PUT","DELETE","PATCH"],
-  credentials: true,
-};
-
+const PORT = process.env.PORT || 5000;
+let corsPotions = {
+    origin: process.env.Frontend_URL,
+    methods: ["GET","POST","PUT","DELETE","PATCH"],
+    credentials: true,
+}
 connectDb();
 
 app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
-app.use(cors(corsOptions));
+app.use(express.urlencoded({extended:true}));
+app.use(cors());
 
-// Default route
-app.get("/", (req, res) => {
-  res.send("Hello World from Express on Vercel 🚀");
-});
+app.get("/",(req,res)=>{
+    res.send("Hello World");
+})
+app.use("/api/userRoute",userRoute);
 
-// Routes
-app.use("/api/userRoute", userRoute);
 
-// ❌ ye mat likhna Vercel ke liye
-// app.listen(PORT, ()=> console.log(`Server running on ${PORT}`));
-
-// ✅ Vercel ke liye export karna hoga
-export default app;
+app.listen(PORT,()=>{
+    console.log("Server is running on port 5000");
+})
